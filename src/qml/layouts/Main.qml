@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 import QtQuick.Effects
+import com.azusystem.azura
 
 Window {
 	id: window
@@ -10,6 +11,8 @@ Window {
     visible: true
     visibility: Window.FullScreen
     color: "black"
+
+    Backend { id: backend }
 
     Item {
     	id: viewport
@@ -343,6 +346,11 @@ Window {
     			duration: 2200
     			easing: Easing.InOutQuart
 
+    			onRunningChanged: {
+    			    if (!running) {
+    					backend.startLive()
+    				}
+    			}
     		}
     	}
     }

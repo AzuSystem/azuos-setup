@@ -1,0 +1,3 @@
+module com.azusystem.azura
+depends QtQuick
+Backend 1.0 Backend.qml
