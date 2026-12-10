@@ -14,7 +14,7 @@ Window {
 
     readonly property bool isSoftwareRendered: GraphicsInfo.api === GraphicsInfo.Software
 
-    Backend { id: backend }
+    AzuraBackend { id: backend }
 
     Item {
     	id: viewport
