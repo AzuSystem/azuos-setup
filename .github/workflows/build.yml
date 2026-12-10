@@ -1,10 +1,7 @@
 name: Compile Setup Binary
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -23,22 +20,12 @@ jobs:
     - name: Setup Build Environment
       run: |
         apt update
-        apt install -y \
-          rustup \
-          clang \
-          curl \
-          pkg-config \
-          libfreetype-dev \
-          libfontconfig-dev \
-          libegl-dev \
-          libgl-dev \
-          libgles-dev \
-          libwayland-dev
+        apt install -y qt6-base-dev qt6-declarative-dev qt6-5compat-dev rustup clang
         rustup default stable
-    
+        
     - name: Build
       run: cargo build --verbose --release
-      
+
     - name: Upload artifact
       uses: actions/upload-artifact@v4.6.2
       with:
