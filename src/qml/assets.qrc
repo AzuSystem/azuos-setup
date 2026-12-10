@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>assets/logo.png</file>
+        <file>assets/fade.png</file>
+        <file>assets/wallpaper.jpg</file>
+        <file>assets/icons/download.svg</file>
+        <file>assets/icons/usb.svg</file>
+    </qresource>
+</RCC>
