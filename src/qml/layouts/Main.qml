@@ -12,6 +12,8 @@ Window {
     visibility: Window.FullScreen
     color: "black"
 
+    readonly property bool isSoftwareRendered: GraphicsInfo.api === GraphicsInfo.Software
+
     Backend { id: backend }
 
     Item {
@@ -85,6 +87,7 @@ Window {
     			anchors.centerIn: parent
     			radius: 7
     			clip: true
+    			color: "transparent"
     			z: -1
 
     			// ShaderEffectSource {
@@ -111,7 +114,7 @@ Window {
     			    width: window.width
     			    height: window.height
     			    anchors.centerIn: parent
-    			    blurEnabled: true
+    			    blurEnabled: !isSoftwareRendered
     			    blurMax: 40
     			    blur: 1
     			    autoPaddingEnabled: false
@@ -137,7 +140,7 @@ Window {
     				font.pixelSize: 32
     				font.weight: Font.Medium
     				color: "white"
-    				visible: false
+    				visible: isSoftwareRendered
     			}
 
     			MultiEffect {
@@ -145,8 +148,9 @@ Window {
     			    width: welcomeText.width
     			    height: welcomeText.height
     				anchors.horizontalCenter: parent.horizontalCenter
+    				visible: !isSoftwareRendered
 
-    			    shadowEnabled: true
+    			    shadowEnabled: !isSoftwareRendered
     			    shadowColor: "white"
     			    shadowOpacity: 0.6
     			    blurMax: 50
