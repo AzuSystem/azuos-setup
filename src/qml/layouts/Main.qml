@@ -13,7 +13,7 @@ Window {
     color: "black"
 
     readonly property bool isSoftwareRendered: GraphicsInfo.api === GraphicsInfo.Software
-    property bool isProgramFirstOpen: true
+    property bool isOpeningAnimRunning: true
 
     AzuraBackend { id: backend }
 
@@ -35,10 +35,12 @@ Window {
 	    	z: -10
 
 	    	Image {
+	    		id: wallpaperImage
 	    		source: "../assets/wallpaper.jpg"
 	    		width: parent.width
 	    		height: parent.height
-	    		y: screen.height * 0.4
+	    		// y: screen.height * 0.4
+	    		y: 0
 
 	    		Rectangle {
 	    			anchors.fill: parent
@@ -81,6 +83,7 @@ Window {
     		scale: window.width / 1920
     		radius: 7
     		clip: true
+    		opacity: 0
 
     		Rectangle {
     			width: 800
@@ -104,7 +107,7 @@ Window {
     			    id: bgBlurSrc
     			    anchors.fill: parent
     			    sourceItem: wallpaper
-    			    live: false
+    			    live: true
     			    visible: false
     			}
 
@@ -178,9 +181,19 @@ Window {
     					width: 194
     					height: 211
     					scale: down ? 0.95 : hovered ? 1.02 : 1.0
-    					opacity: 0.5
+    					opacity: enabled ? 1.0 : 0.5
+    					// enabled: !isOpeningAnimRunning
+    					enabled: false
+    					hoverEnabled: enabled
 
     					Behavior on scale {
+    						NumberAnimation {
+    							duration: 250
+    							easing: Easing.OutQuart
+    						}
+    					}
+
+    					Behavior on opacity {
     						NumberAnimation {
     							duration: 250
     							easing: Easing.OutQuart
@@ -233,8 +246,18 @@ Window {
     					width: 194
     					height: 211
     					scale: down ? 0.95 : hovered ? 1.02 : 1.0
+    					opacity: enabled ? 1.0 : 0.5
+    					enabled: !isOpeningAnimRunning
+    					hoverEnabled: enabled
 
     					Behavior on scale {
+    						NumberAnimation {
+    							duration: 250
+    							easing: Easing.OutQuart
+    						}
+    					}
+
+    					Behavior on opacity {
     						NumberAnimation {
     							duration: 250
     							easing: Easing.OutQuart
@@ -308,6 +331,7 @@ Window {
     	    source: welcomePanel
     	    anchors.fill: welcomePanel
     	    scale: welcomePanel.scale
+    	    opacity: welcomePanel.opacity
 
     	    shadowEnabled: true
     	    shadowColor: "#000000"
@@ -333,15 +357,43 @@ Window {
     	z: 10
     	opacity: 1
 
-    	NumberAnimation {
-    		target: fadeOverlay
-    		property: "opacity"
-    		from: 1
-    		to: 0
-    		duration: 2000
-    		easing: Easing.InOutQuart
-    		running: true
-    	}
+    	SequentialAnimation {
+	   		running: true
+
+	    	NumberAnimation {
+	    		target: fadeOverlay
+	    		property: "opacity"
+	    		from: 1
+	    		to: 0
+	    		duration: 2000
+	    		easing: Easing.InOutQuart
+	    	}
+
+	    	ParallelAnimation {
+
+		    	NumberAnimation {
+		    		target: wallpaperImage
+		    		property: "y"
+		    		from: 0
+		    		to: screen.height * 0.4
+		    		duration: 3500
+		    		easing: Easing.InOutQuart
+		    	}
+
+		    	NumberAnimation {
+		    		target: welcomePanel
+		    		property: "opacity"
+		    		from: 0
+		    		to: 1
+		    		duration: 3000
+		    		easing: Easing.InOutQuart
+		    	}
+		    }
+
+		    onFinished: {
+		    	isOpeningAnimRunning = false
+		    }
+	    }
 
 
     	Behavior on opacity {
@@ -350,7 +402,7 @@ Window {
     			easing: Easing.InOutQuart
 
     			onRunningChanged: {
-    			    if ( !running && !isProgramFirstOpen ) {
+    			    if ( !running && !isOpeningAnimRunning ) {
     					backend.startLive()
     				}
     			}
