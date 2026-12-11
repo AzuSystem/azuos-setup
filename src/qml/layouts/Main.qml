@@ -13,6 +13,7 @@ Window {
     color: "black"
 
     readonly property bool isSoftwareRendered: GraphicsInfo.api === GraphicsInfo.Software
+    property bool isProgramFirstOpen: true
 
     AzuraBackend { id: backend }
 
@@ -291,7 +292,7 @@ Window {
     		}
 
     	Text {
-    		text: "Copyright @ AzuSystem 2026 - AzuOS v2026.12a\nhttps://github.com/AzuSystem"
+    		text: "Copyright @ AzuSystem 2026 - AzuOS v2026.12.10a\nhttps://github.com/AzuSystem"
     		color: "white"
     		opacity: 0.5
     		anchors.left: parent.left
@@ -303,30 +304,18 @@ Window {
 
     	}
 
-    	// MultiEffect {
-    	//     source: welcomePanel
-    	//     anchors.fill: welcomePanel
-    	//     scale: welcomePanel.scale
-
-    	//     shadowEnabled: true
-    	//     shadowColor: "#000000"
-    	//     shadowOpacity: 0.5
-    	//     blurMax: 60
-    	//     shadowBlur: 1
-    	//     shadowVerticalOffset: 12
-    	//     shadowHorizontalOffset: 0
-    	// }
-
-    	RectangularShadow {
+    	MultiEffect {
+    	    source: welcomePanel
     	    anchors.fill: welcomePanel
-    	    offset.x: 0
-    	    offset.y: 12
-    	    radius: 7
-    	    blur: 35
-    	    spread: 0
-    	    color: "#80000000"
     	    scale: welcomePanel.scale
-    	    z: -2
+
+    	    shadowEnabled: true
+    	    shadowColor: "#000000"
+    	    shadowOpacity: 0.5
+    	    blurMax: 60
+    	    shadowBlur: 1
+    	    shadowVerticalOffset: 12
+    	    shadowHorizontalOffset: 0
     	}
 
     }
@@ -342,7 +331,7 @@ Window {
     	anchors.fill: parent
     	color: "black"
     	z: 10
-    	opacity: 0
+    	opacity: 1
 
 
     	Behavior on opacity {
@@ -351,7 +340,7 @@ Window {
     			easing: Easing.InOutQuart
 
     			onRunningChanged: {
-    			    if (!running) {
+    			    if ( !running && !isProgramFirstOpen ) {
     					backend.startLive()
     				}
     			}
