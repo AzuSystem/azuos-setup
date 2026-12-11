@@ -333,6 +333,16 @@ Window {
     	z: 10
     	opacity: 1
 
+    	NumberAnimation {
+    		target: fadeOverlay
+    		property: "opacity"
+    		from: 1
+    		to: 0
+    		duration: 2000
+    		easing: Easing.InOutQuart
+    		running: true
+    	}
+
 
     	Behavior on opacity {
     		NumberAnimation {
